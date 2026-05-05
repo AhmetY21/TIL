@@ -7,3 +7,7 @@
 ## 2026-02-13 - [Adding Copy Button to Code Blocks]
 **Learning:** When injecting JavaScript into Python f-string templates, remember to escape curly braces (`{` -> `{{`, `}` -> `}}`) to avoid syntax errors and runtime crashes. This is especially tricky when mixing CSS and JS in the same f-string block.
 **Action:** Always verify f-string template injections with a unit test that parses the output or checks for successful execution.
+
+## 2026-02-13 - Focus Visible Support for Universal Elements
+**Learning:** Adding universal `*:focus-visible` styles retroactively is an extremely efficient a11y win. However, because static UI elements (like `index.html` with CSS variables) and generated scripts (like `generate_lesson.py` with hardcoded hex codes) manage colors differently, the outline color implementation must be contextual to the template.
+**Action:** Always check how a template manages colors (CSS variables vs. hex) before injecting universal focus states, and ensure dark mode variants `.dark *:focus-visible` are included.
