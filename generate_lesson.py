@@ -351,6 +351,10 @@ def convert_md_to_html(md_text: str, title: str, meta: Optional[CurriculumMeta] 
       color: #111827;
       background: #ffffff;
     }}
+    *:focus-visible {{
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }}
     h1, h2, h3 {{ color: #111827; }}
     a {{ color: #2563eb; text-decoration: none; }}
     a:hover {{ text-decoration: underline; }}
@@ -413,6 +417,7 @@ def convert_md_to_html(md_text: str, title: str, meta: Optional[CurriculumMeta] 
     .dark th, .dark td {{ border-color: #334155; }}
     .dark th {{ background: #1e293b; }}
     .dark hr {{ border-top-color: #334155; }}
+    .dark *:focus-visible {{ outline-color: #60a5fa; }}
 
     /* Copy Button */
     pre {{ position: relative; }}
@@ -654,6 +659,10 @@ def update_index_page(meta: CurriculumMeta) -> None:
       margin: 0;
       padding: 40px 20px;
     }}
+    *:focus-visible {{
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }}
     .container {{ max-width: 1000px; margin: 0 auto; }}
     header {{ text-align: center; margin-bottom: 50px; }}
     h1 {{ font-size: 2.5rem; color: #0f172a; margin-bottom: 10px; }}
@@ -738,6 +747,9 @@ def update_index_page(meta: CurriculumMeta) -> None:
     }}
     .dark .week-title {{
       border-bottom-color: #334155;
+    }}
+    .dark *:focus-visible {{
+      outline-color: var(--primary);
     }}
   </style>
 </head>
