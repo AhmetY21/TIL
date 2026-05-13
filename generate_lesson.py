@@ -437,6 +437,13 @@ def convert_md_to_html(md_text: str, title: str, meta: Optional[CurriculumMeta] 
       background: rgba(255, 255, 255, 0.2);
       color: #e2e8f0;
     }}
+    *:focus-visible {{
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }}
+    .dark *:focus-visible {{
+      outline-color: #60a5fa;
+    }}
   </style>
 </head>
 <body>
@@ -645,6 +652,10 @@ def update_index_page(meta: CurriculumMeta) -> None:
       --secondary: #64748b;
       --bg: #f8fafc;
       --text: #1e293b;
+    }}
+    *:focus-visible {{
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }}
     body {{
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
