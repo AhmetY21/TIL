@@ -7,3 +7,7 @@
 ## 2026-02-13 - [Adding Copy Button to Code Blocks]
 **Learning:** When injecting JavaScript into Python f-string templates, remember to escape curly braces (`{` -> `{{`, `}` -> `}}`) to avoid syntax errors and runtime crashes. This is especially tricky when mixing CSS and JS in the same f-string block.
 **Action:** Always verify f-string template injections with a unit test that parses the output or checks for successful execution.
+
+## 2026-02-13 - Focus Visible and Skip Links
+**Learning:** Adding `tabindex="-1"` to a `<main>` container allows it to be focused programmatically by a skip link without breaking regular document tab order. However, browsers outline this programmatic focus by default, which is visually confusing, so an explicitly tailored `#main-content:focus { outline: none; }` is vital for the visual experience.
+**Action:** When implementing skip links, ensure the target container sets `tabindex="-1"` and overrides the default focus ring.
