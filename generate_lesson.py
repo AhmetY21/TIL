@@ -342,6 +342,41 @@ def convert_md_to_html(md_text: str, title: str, meta: Optional[CurriculumMeta] 
     }}
   </script>
   <style>
+    *:focus-visible {{
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }}
+
+    .dark *:focus-visible {{
+      outline: 2px solid #60a5fa;
+    }}
+
+    .skip-link {{
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #2563eb;
+      color: white;
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+      font-weight: 600;
+      transition: top 0.2s;
+    }}
+
+    .dark .skip-link {{
+      background: #60a5fa;
+      color: #0f172a;
+    }}
+
+    .skip-link:focus {{
+      top: 0;
+    }}
+
+    #main-content:focus {{
+      outline: none;
+    }}
+
     body {{
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
@@ -440,8 +475,11 @@ def convert_md_to_html(md_text: str, title: str, meta: Optional[CurriculumMeta] 
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 {header_html}
+<main id="main-content" tabindex="-1">
 {html_body}
+</main>
   <script>
     const btn = document.getElementById('theme-toggle');
     const html = document.documentElement;
@@ -646,6 +684,33 @@ def update_index_page(meta: CurriculumMeta) -> None:
       --bg: #f8fafc;
       --text: #1e293b;
     }}
+
+    *:focus-visible {{
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }}
+
+    .skip-link {{
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary);
+      color: white;
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+      font-weight: 600;
+      transition: top 0.2s;
+    }}
+
+    .skip-link:focus {{
+      top: 0;
+    }}
+
+    #main-content:focus {{
+      outline: none;
+    }}
+
     body {{
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
@@ -742,6 +807,7 @@ def update_index_page(meta: CurriculumMeta) -> None:
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
   <div class="container">
     <a href="../index.html" class="back-link">← All Learning Hubs</a>
@@ -750,7 +816,9 @@ def update_index_page(meta: CurriculumMeta) -> None:
       <p class="subtitle">{meta.subtitle}</p>
     </header>
 
+    <main id="main-content" tabindex="-1">
     {lessons_html if lessons else "<p style='text-align:center;'>No lessons generated yet.</p>"}
+    </main>
   </div>
   <script>
     const btn = document.getElementById('theme-toggle');
