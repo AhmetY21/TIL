@@ -7,3 +7,7 @@
 ## 2026-02-13 - [Adding Copy Button to Code Blocks]
 **Learning:** When injecting JavaScript into Python f-string templates, remember to escape curly braces (`{` -> `{{`, `}` -> `}}`) to avoid syntax errors and runtime crashes. This is especially tricky when mixing CSS and JS in the same f-string block.
 **Action:** Always verify f-string template injections with a unit test that parses the output or checks for successful execution.
+
+## 2024-05-24 - Add :focus-visible Outlines for Keyboard Navigation
+**Learning:** In static shells like `index.html` and server-rendered templates, using the global selector `*:focus-visible` with `outline-offset` is the most consistent way to provide high-contrast keyboard focus outlines without adding classes to individual components.
+**Action:** When working on generic web scaffolds, apply global `:focus-visible` outlines matching the primary theme color. Ensure you check Chromium's `getComputedStyle` standardizing outputs to `rgb()` format when automating frontend accessibility verifications with Playwright.
