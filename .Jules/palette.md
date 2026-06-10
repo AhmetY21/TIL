@@ -7,3 +7,7 @@
 ## 2026-02-13 - [Adding Copy Button to Code Blocks]
 **Learning:** When injecting JavaScript into Python f-string templates, remember to escape curly braces (`{` -> `{{`, `}` -> `}}`) to avoid syntax errors and runtime crashes. This is especially tricky when mixing CSS and JS in the same f-string block.
 **Action:** Always verify f-string template injections with a unit test that parses the output or checks for successful execution.
+
+## 2026-02-13 - Focus Visible Accessibility
+**Learning:** Adding `*:focus-visible` ensures global keyboard navigation support without impacting mouse/touch interactions. In Python string interpolation, curly braces for CSS must be double-escaped `{{}}` to prevent compilation errors.
+**Action:** When adding global CSS to statically generated apps, remember to inject them in all template locations.
