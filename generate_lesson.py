@@ -363,6 +363,11 @@ def convert_md_to_html(md_text: str, title: str, meta: Optional[CurriculumMeta] 
     th {{ background: #f9fafb; }}
     hr {{ border: none; border-top: 1px solid #e5e7eb; margin: 24px 0; }}
 
+    *:focus-visible {{
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }}
+
     .page-header {{
       display: flex;
       justify-content: space-between;
@@ -413,6 +418,7 @@ def convert_md_to_html(md_text: str, title: str, meta: Optional[CurriculumMeta] 
     .dark th, .dark td {{ border-color: #334155; }}
     .dark th {{ background: #1e293b; }}
     .dark hr {{ border-top-color: #334155; }}
+    .dark *:focus-visible {{ outline-color: #60a5fa; }}
 
     /* Copy Button */
     pre {{ position: relative; }}
@@ -653,6 +659,10 @@ def update_index_page(meta: CurriculumMeta) -> None:
       line-height: 1.5;
       margin: 0;
       padding: 40px 20px;
+    }}
+    *:focus-visible {{
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }}
     .container {{ max-width: 1000px; margin: 0 auto; }}
     header {{ text-align: center; margin-bottom: 50px; }}
